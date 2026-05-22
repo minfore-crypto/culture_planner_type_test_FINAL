@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>문화원에는 늘 이런 사람이 있음</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f6f2e9!important;color:#1f1f1f!important;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif;-webkit-text-size-adjust:100%;}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 56px}
+.hero{background:#222;color:#fff!important;border-radius:30px;padding:30px 22px 28px;margin-bottom:16px;box-shadow:0 12px 28px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08)}
+.eyebrow{font-size:13px;opacity:.75;margin-bottom:8px;color:#fff!important;font-weight:800}
+h1{margin:0 0 12px;color:#fff!important;font-size:32px;line-height:1.15;letter-spacing:-1.2px}
+.hero p{color:#fff!important;opacity:.88;margin:0;line-height:1.68;font-size:15px}
+.progress{height:8px;background:#e6ded0;border-radius:999px;overflow:hidden;margin:18px 2px}
+.bar{height:100%;width:0%;background:#222;border-radius:999px;transition:width .2s}
+.qcard{background:#fffdf8!important;color:#1f1f1f!important;border:1px solid #e7dfd2;border-radius:24px;padding:21px 17px;margin:14px 0;box-shadow:0 8px 22px rgba(45,35,20,.07)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.qno{color:#82786b!important;font-weight:800;font-size:13px}
+.scene{color:#645b50!important;background:#f1eadf;border-radius:999px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.qtext{color:#1f1f1f!important;font-size:17px;line-height:1.62;font-weight:850;margin-bottom:16px;letter-spacing:-.4px}
+.option{width:100%;text-align:left;color:#1f1f1f!important;background:#fff!important;border:1px solid #e2dacd;border-radius:18px;padding:15px 14px;margin:10px 0;line-height:1.55;font-size:15px;display:flex;align-items:flex-start;gap:11px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.option.selected{background:#222!important;color:#fff!important;border-color:#222}
+.mark{flex:0 0 auto;width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f1eadf;color:#1f1f1f!important;font-weight:900;font-size:13px}
+.option.selected .mark{background:#fff;color:#222!important}
+.btn{width:100%;border:0;border-radius:20px;padding:17px 16px;background:#222;color:#fff!important;font-weight:900;font-size:16px;margin-top:18px;cursor:pointer;font-family:inherit}
+.btn.secondary{background:#fff;color:#222!important;border:1px solid #e2dacd}
+#result{display:none;margin-top:22px}
+.result-card{background:#fffdf8!important;color:#1f1f1f!important;border:1px solid #e7dfd2;border-radius:30px;padding:22px;box-shadow:0 12px 32px rgba(45,35,20,.12)}
+.visual{height:210px;border-radius:26px;background:linear-gradient(135deg,#fff1c9,#e9f0ec);display:flex;align-items:center;justify-content:center;margin-bottom:18px;position:relative;overflow:hidden}
+.person{text-align:center;position:relative}
+.head{width:98px;height:98px;background:#ffddb5;border:4px solid rgba(0,0,0,.08);border-radius:34px;margin:0 auto 8px;position:relative}
+.hair{position:absolute;left:13px;top:-9px;width:72px;height:36px;background:#333;border-radius:28px 28px 8px 8px}
+.eye{position:absolute;top:45px;width:9px;height:9px;background:#222;border-radius:50%}
+.eye.left{left:30px}.eye.right{right:30px}
+.mouth{position:absolute;left:39px;top:65px;width:22px;height:10px;border-bottom:3px solid #222;border-radius:0 0 20px 20px}
+.body{width:142px;height:62px;margin:0 auto;background:#303030;border-radius:32px 32px 16px 16px}
+.prop{position:absolute;right:-5px;bottom:12px;font-size:44px}
+.code{color:#82786b!important;font-size:13px;font-weight:900;margin-bottom:4px}
+.rname{color:#1f1f1f!important;font-size:30px;line-height:1.2;font-weight:950;letter-spacing:-1px;margin-bottom:8px}
+.one{color:#4d463e!important;line-height:1.6;font-weight:750;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tag{color:#554d43!important;background:#f1eadf;border-radius:999px;padding:8px 11px;font-size:13px;font-weight:800}
+.info{background:#fff!important;color:#1f1f1f!important;border:1px solid #ebe4d8;border-radius:18px;padding:15px;margin:10px 0}
+.info h3{color:#7d7163!important;font-size:14px;margin:0 0 8px}
+.info p{color:#1f1f1f!important;line-height:1.68;font-size:15px;margin:0}
+.note{color:#62594e!important;background:#f1eadf;border-radius:18px;padding:14px;margin-top:14px;line-height:1.6;font-size:14px}
+.warn{display:none;background:#fff2d8;color:#5d4700;border:1px solid #f2d187;border-radius:16px;padding:13px;margin:12px 0;line-height:1.5;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+  <div class="eyebrow">기획자 유형 테스트</div>
+  <h1>문화원에는<br>늘 이런 사람이 있음</h1>
+  <p>정답 없는 12개의 상황 질문임.<br>당신이 프로젝트 안에서 먼저 보는 것, 움직이는 방식, 남기는 방식을 확인해보셈.</p>
+</section>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="warn" class="warn">아직 답하지 않은 문항이 있음.</div>
+<div id="quiz">
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q1</div><div class="scene">행사 직전</div></div>
+  <div class="qtext">행사 시작 20분 전. 아직 사람들이 많이 안 왔다.</div>
+  <button class="option" type="button" data-q="1" data-v="A"><span class="mark">A</span><span>입구 주변 분위기랑 사람들 표정을 괜히 살핀다</span></button>
+  <button class="option" type="button" data-q="1" data-v="B"><span class="mark">B</span><span>큐시트·동선·마이크 상태를 다시 확인한다</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q2</div><div class="scene">회의 중</div></div>
+  <div class="qtext">회의가 예상보다 길어지고 있다.</div>
+  <button class="option" type="button" data-q="2" data-v="A"><span class="mark">A</span><span>사람들이 지치지 않게 중간중간 반응한다</span></button>
+  <button class="option" type="button" data-q="2" data-v="B"><span class="mark">B</span><span>종이나 화이트보드에 지금까지 나온 얘기를 정리하기 시작한다</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q3</div><div class="scene">행사 후</div></div>
+  <div class="qtext">행사가 끝난 뒤 집에 돌아왔는데 가장 오래 남는 것은?</div>
+  <button class="option" type="button" data-q="3" data-v="A"><span class="mark">A</span><span>누군가 웃던 장면이나 대화</span></button>
+  <button class="option" type="button" data-q="3" data-v="B"><span class="mark">B</span><span>전체 흐름이 잘 굴러가던 순간</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q4</div><div class="scene">새 제안</div></div>
+  <div class="qtext">누가 ‘이번엔 좀 다르게 해보자’고 말했을 때 나는?</div>
+  <button class="option" type="button" data-q="4" data-v="A"><span class="mark">A</span><span>머릿속으로 인력표·예산표부터 떠오른다</span></button>
+  <button class="option" type="button" data-q="4" data-v="B"><span class="mark">B</span><span>갑자기 떠오르는 레퍼런스 때문에 말이 많아진다</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q5</div><div class="scene">협업 중</div></div>
+  <div class="qtext">프로젝트를 같이 할 때 더 답답한 사람은?</div>
+  <button class="option" type="button" data-q="5" data-v="A"><span class="mark">A</span><span>아이디어는 많은데 정리가 안 되는 사람</span></button>
+  <button class="option" type="button" data-q="5" data-v="B"><span class="mark">B</span><span>늘 하던 방식만 반복하려는 사람</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q6</div><div class="scene">기획 초반</div></div>
+  <div class="qtext">새로운 프로젝트 이야기를 들으면 나는 보통?</div>
+  <button class="option" type="button" data-q="6" data-v="A"><span class="mark">A</span><span>“이거 실제로 굴러갈까?”가 먼저 든다</span></button>
+  <button class="option" type="button" data-q="6" data-v="B"><span class="mark">B</span><span>“이거 재밌겠다”가 먼저 튀어나온다</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q7</div><div class="scene">사진 정리</div></div>
+  <div class="qtext">행사 사진을 받을 때 더 오래 보게 되는 것은?</div>
+  <button class="option" type="button" data-q="7" data-v="A"><span class="mark">A</span><span>사람들이 웃고 있는 장면</span></button>
+  <button class="option" type="button" data-q="7" data-v="B"><span class="mark">B</span><span>공간이나 결과물이 잘 나온 장면</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q8</div><div class="scene">사진 정리</div></div>
+  <div class="qtext">행사 사진을 정리하다가 자꾸 멈추게 되는 순간은?</div>
+  <button class="option" type="button" data-q="8" data-v="A"><span class="mark">A</span><span>사람들 표정이 재밌을 때</span></button>
+  <button class="option" type="button" data-q="8" data-v="B"><span class="mark">B</span><span>결과물이 잘 나온 장면을 발견했을 때</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q9</div><div class="scene">회고</div></div>
+  <div class="qtext">좋았던 프로젝트를 떠올릴 때 더 중요하게 남는 것은?</div>
+  <button class="option" type="button" data-q="9" data-v="A"><span class="mark">A</span><span>같이했던 사람들의 분위기</span></button>
+  <button class="option" type="button" data-q="9" data-v="B"><span class="mark">B</span><span>완성됐을 때의 결과 느낌</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q10</div><div class="scene">자료 발견</div></div>
+  <div class="qtext">오래된 프로젝트 박스를 발견했다.</div>
+  <button class="option" type="button" data-q="10" data-v="A"><span class="mark">A</span><span>“이때 진짜 고생했는데…” 하며 사람부터 떠오른다</span></button>
+  <button class="option" type="button" data-q="10" data-v="B"><span class="mark">B</span><span>“이 자료 아직 남아있네?” 하며 내용부터 펼쳐본다</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q11</div><div class="scene">돌발상황</div></div>
+  <div class="qtext">행사 당일 갑자기 문제가 생겼다. 내가 먼저 움직이는 쪽은?</div>
+  <button class="option" type="button" data-q="11" data-v="A"><span class="mark">A</span><span>사람들 분위기랑 상황 수습</span></button>
+  <button class="option" type="button" data-q="11" data-v="B"><span class="mark">B</span><span>원인 확인이랑 운영 정리</span></button>
+</section>
+
+<section class="qcard">
+  <div class="qtop"><div class="qno">Q12</div><div class="scene">마무리</div></div>
+  <div class="qtext">프로젝트가 끝난 뒤 가장 먼저 하는 일은?</div>
+  <button class="option" type="button" data-q="12" data-v="A"><span class="mark">A</span><span>참여자나 협업자 반응을 다시 본다</span></button>
+  <button class="option" type="button" data-q="12" data-v="B"><span class="mark">B</span><span>사진·자료·파일부터 정리한다</span></button>
+</section>
+
+</div>
+<button id="resultBtn" class="btn" type="button">결과 보기</button>
+<div id="result"></div>
+</div>
+<script>
+var results = {"POCL": {"name": "현장체력캐", "prop": "🧃", "one": "현장의 온도를 먼저 읽고 사람 흐름을 살리는 기획자임.", "tags": ["현장감각", "분위기관리", "사람중심"], "action": "행사장에 들어가면 설치물보다 사람 표정과 공기부터 봄. 누가 어색한지, 어디가 막히는지, 누가 빠져 있는지를 빠르게 알아차림. 문제가 생기면 원인 분석보다 분위기 수습이 먼저 움직임.", "strength": "현장 감각이 좋고 참여자 케어 능력이 강함. 기획서에 적히지 않은 순간을 몸으로 수습함.", "caution": "사람을 많이 챙기다 보면 감정노동을 혼자 떠안을 수 있음. 역할과 책임의 경계가 필요함."}, "POCA": {"name": "기록수집광", "prop": "📸", "one": "사람들의 이야기와 현장의 작은 장면을 오래 남기는 기획자임.", "tags": ["현장기록", "인터뷰", "아카이브"], "action": "사진, 후기, 인터뷰, 메모 같은 장면을 그냥 못 지나침. 지나간 프로젝트에서도 다시 꺼내 쓸 단서를 남겨둠.", "strength": "기록화 능력이 강하고 결과자료의 질을 높임. 문화원의 기억 저장소 역할을 하는 경우가 많음.", "caution": "수집만 많아질 수 있음. 무엇을 남길지, 어떤 기준으로 엮을지 정리 기준이 필요함."}, "PORL": {"name": "인맥안끊김형", "prop": "🤝", "one": "프로젝트 이후에도 사람 사이의 연결을 이어가는 기획자임.", "tags": ["협업", "관계유지", "신뢰"], "action": "프로젝트가 끝나도 관계가 끊기지 않음. 한 번 연결된 사람을 다음 기회로 자연스럽게 이어감.", "strength": "협업 연결 능력과 네트워크 유지 능력이 강함. 조직 안팎의 신뢰 기반을 만드는 데 기여함.", "caution": "부탁을 거절하기 어려워질 수 있음. 좋은 관계와 모든 요구 수용은 다르다는 기준이 필요함."}, "PORA": {"name": "뭐든안버림형", "prop": "📦", "one": "현장 경험과 운영 자료를 함께 축적하는 기획자임.", "tags": ["운영기억", "자료축적", "안정감"], "action": "사업이 끝나도 명단, 메모, 사진, 결과자료를 쉽게 안 버림. 다음 프로젝트 때 꼭 필요할 것 같다는 생각이 먼저 듦.", "strength": "조직 기억을 유지하고 운영 안정감을 높임. 프로젝트가 매번 처음부터 다시 시작되지 않게 도와줌.", "caution": "자료만 쌓일 수 있음. 쌓은 자료가 다음 기획으로 이어지도록 정리 체계가 필요함."}, "PXCL": {"name": "어색함삭제반", "prop": "🎤", "one": "현장을 살아 움직이게 만드는 에너지형 기획자임.", "tags": ["참여유도", "순발력", "현장진행"], "action": "행사장이 싸해지는 걸 제일 먼저 눈치챔. 누가 머뭇거리면 먼저 말 걸고 분위기를 움직임.", "strength": "현장 진행력과 참여 유도 능력이 강함. 참여형 프로그램과 축제 현장에서 특히 빛남.", "caution": "즉흥 대응이 많아질 수 있음. 사전 구조가 약하면 후반 정리가 복잡해질 수 있음."}, "PXCA": {"name": "판벌리는사람", "prop": "🔥", "one": "새로운 조합과 실험의 판을 여는 기획자임.", "tags": ["실험", "새판짜기", "추진력"], "action": "새로운 조합과 실험을 좋아함. 익숙한 방식보다 새로운 판을 벌이는 데서 에너지를 느낌.", "strength": "아이디어 추진력과 새 기획 시작 능력이 강함. 정체된 분위기에 활력을 만듦.", "caution": "시작만 많아질 수 있음. 판을 벌린 뒤 수습 구조와 마무리 설계가 필요함."}, "PXRL": {"name": "분위기디렉터", "prop": "🎨", "one": "프로젝트의 장면과 감각을 중요하게 생각하는 기획자임.", "tags": ["톤앤매너", "연출", "브랜딩"], "action": "공간, 포스터, 굿즈, 분위기 톤을 그냥 못 지나침. 결과물이 어떻게 보이고 느껴지는지에 민감함.", "strength": "브랜딩 감각과 연출 능력이 강함. 같은 사업도 더 매력적인 장면으로 바꿔냄.", "caution": "디테일에 과몰입하면 일정과 충돌할 수 있음. 구현 범위를 정하는 감각이 필요함."}, "PXRA": {"name": "없는거만드는사람", "prop": "🧪", "one": "기존에 없던 형식과 콘텐츠를 만들어내는 기획자임.", "tags": ["콘텐츠개발", "조합능력", "새로움"], "action": "기존 사업도 새 방식으로 연결함. 지역 이야기와 사람, 장소를 엮어 새로운 콘텐츠로 바꾸려 함.", "strength": "콘텐츠 개발 능력과 기획 확장력이 강함. 익숙한 재료를 낯선 결과물로 바꿔냄.", "caution": "조직이나 참여자가 속도를 못 따라올 수 있음. 아이디어를 설득 가능한 언어로 번역해야 함."}, "SOCL": {"name": "회의정리반", "prop": "📝", "one": "흩어진 말을 실행 가능한 결론으로 정리하는 기획자임.", "tags": ["회의정리", "우선순위", "조율"], "action": "회의가 길어지면 슬슬 정리하기 시작함. 흩어진 말을 실행 가능한 계획으로 묶는 데 강함.", "strength": "우선순위 정리, 실행 구조화, 일정 조율에 강함. 프로젝트가 산으로 가지 않게 잡아줌.", "caution": "너무 빨리 결론을 내면 아이디어 확장을 막을 수 있음. 정리와 확장의 타이밍이 중요함."}, "SOCA": {"name": "창고지박령", "prop": "🗂️", "one": "자료와 기록의 질서를 지키는 조직의 메모리형 기획자임.", "tags": ["자료관리", "파일정리", "업무기억"], "action": "파일명, 폴더 구조, 결과자료 위치를 거의 기억함. 이 사람이 없으면 조직이 갑자기 자료를 못 찾기 시작함.", "strength": "자료 관리 능력과 업무 기억 유지 능력이 강함. 반복 실수를 줄이고 운영을 안정화함.", "caution": "혼자 관리하게 되면 부담이 커짐. 누구나 찾고 쓸 수 있도록 체계를 공유해야 함."}, "SORL": {"name": "되는각보는사람", "prop": "📐", "one": "좋은 아이디어를 실제 사업 구조로 바꾸는 기획자임.", "tags": ["사업설계", "예산감각", "실행구조"], "action": "좋은 아이디어를 보면 동시에 ‘이게 실제로 가능할까?’를 계산함. 사업 구조와 현실성을 같이 봄.", "strength": "사업 설계 능력과 실행 가능성 판단이 좋음. 공모사업, 운영계획, 예산 설계에 강함.", "caution": "현실 검토가 너무 빠르면 아이디어의 열기가 식을 수 있음. 가능성을 살려 구조화하는 방식이 필요함."}, "SORA": {"name": "매뉴얼빌더", "prop": "⚙️", "one": "한 번의 성공보다 계속 굴러갈 구조를 만드는 기획자임.", "tags": ["매뉴얼", "체계화", "지속가능"], "action": "한 번 잘 된 걸 계속 굴러가게 만들려고 함. 반복 가능한 구조와 운영 체계를 만드는 데 관심이 많음.", "strength": "시스템 구축, 업무 체계화, 지속가능성 강화에 강함. 다음 담당자도 쓸 수 있는 기반을 남김.", "caution": "모든 것을 시스템화하면 현장의 유연성이 줄어들 수 있음. 규칙과 판단의 영역을 구분해야 함."}, "SXCL": {"name": "자꾸뭔가바꾸는사람", "prop": "🌱", "one": "사람과 현장을 움직여 새로운 흐름을 만드는 기획자임.", "tags": ["변화", "설득", "현장전환"], "action": "기존 방식의 한계를 빨리 느낌. 작은 변화라도 계속 시도해보려 함.", "strength": "조직 변화 촉진과 새로운 흐름 제안에 강함. 문제 발견이 빠르고 전환의 계기를 만듦.", "caution": "주변 피로도가 생길 수 있음. 모두가 같은 속도로 움직이지 않는다는 점을 고려해야 함."}, "SXCA": {"name": "일단해보자형", "prop": "🚀", "one": "새로운 플랫폼과 협업 방식을 계속 실험하는 기획자임.", "tags": ["실험실", "플랫폼", "협업"], "action": "새로운 방식, 플랫폼, 협업을 보면 일단 시도해봄. 프로젝트를 실험처럼 다룸.", "strength": "도전력과 실험 정신이 강함. 조직 안에 낯선 자극과 새로운 가능성을 가져옴.", "caution": "검증이 부족할 수 있음. 실험이 자산이 되려면 무엇을 확인했는지 기록해야 함."}, "SXRL": {"name": "자꾸큰얘기하는사람", "prop": "🧭", "one": "개별 프로젝트를 더 큰 방향과 흐름으로 엮는 기획자임.", "tags": ["전략", "브랜딩", "방향설정"], "action": "개별 사업보다 전체 방향과 흐름을 같이 봄. 프로젝트를 조직 브랜딩이나 지역 방향과 연결하려 함.", "strength": "전략적 사고, 방향 설정, 큰 그림 연결에 강함. 흩어진 사업에 하나의 언어를 부여함.", "caution": "실행 디테일이 약해질 수 있음. 큰 방향을 일정, 예산, 역할로 내려놓는 과정이 필요함."}, "SXRA": {"name": "이걸왜이렇게해요형", "prop": "🛠️", "one": "오래된 일하는 방식에 질문을 던지는 구조개선형 기획자임.", "tags": ["구조개선", "질문", "관성깨기"], "action": "오래된 방식과 비효율을 잘 발견함. 문제 생기면 사람보다 구조부터 뜯어봄.", "strength": "구조 개선 능력과 문제 원인 발견 능력이 강함. 반복되는 비효율을 줄이는 데 기여함.", "caution": "너무 날카롭게 보일 수 있음. 문제 제기와 함께 작은 대안을 제시하면 설득력이 커짐."}};
+var answers = {};
+
+function ready(fn) {
+  if (document.readyState !== "loading") fn();
+  else document.addEventListener("DOMContentLoaded", fn);
+}
+
+ready(function(){
+  var opts = document.getElementsByClassName("option");
+  for (var i=0; i<opts.length; i++) {
+    opts[i].addEventListener("click", function(){
+      var q = this.getAttribute("data-q");
+      var v = this.getAttribute("data-v");
+      answers[q] = v;
+      var all = document.querySelectorAll('[data-q="'+q+'"]');
+      for (var j=0; j<all.length; j++) all[j].classList.remove("selected");
+      this.classList.add("selected");
+      updateProgress();
+    });
+  }
+  document.getElementById("resultBtn").addEventListener("click", calculateResult);
+});
+
+function updateProgress(){
+  var count = Object.keys(answers).length;
+  document.getElementById("bar").style.width = (count/12*100) + "%";
+  if (count === 12) document.getElementById("warn").style.display = "none";
+}
+
+function calculateResult(){
+  var ans = [];
+  for (var i=1; i<=12; i++) {
+    if (!answers[String(i)]) {
+      document.getElementById("warn").style.display = "block";
+      document.getElementById("warn").scrollIntoView({behavior:"smooth",block:"center"});
+      return false;
+    }
+    ans.push(answers[String(i)]);
+  }
+  var pairs = [["P","S"],["O","X"],["C","R"],["L","A"]];
+  var code = "";
+  for (var g=0; g<4; g++) {
+    var aCount = 0;
+    for (var q=g*3; q<g*3+3; q++) if (ans[q] === "A") aCount++;
+    code += aCount >= 2 ? pairs[g][0] : pairs[g][1];
+  }
+  var r = results[code];
+  var tagHtml = "";
+  for (var t=0; t<r.tags.length; t++) tagHtml += '<span class="tag">#'+r.tags[t]+'</span>';
+  var result = document.getElementById("result");
+  result.style.display = "block";
+  result.innerHTML =
+    '<section class="result-card">'+
+    '<div class="visual"><div class="person"><div class="head"><div class="hair"></div><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div><div class="body"></div><div class="prop">'+r.prop+'</div></div></div>'+
+    '<div class="code">'+code+'</div>'+
+    '<div class="rname">'+r.name+'</div>'+
+    '<div class="one">'+r.one+'</div>'+
+    '<div class="tags">'+tagHtml+'</div>'+
+    '<div class="info"><h3>이 유형의 대표 행동</h3><p>'+r.action+'</p></div>'+
+    '<div class="info"><h3>강점</h3><p>'+r.strength+'</p></div>'+
+    '<div class="info"><h3>주의할 점</h3><p>'+r.caution+'</p></div>'+
+    '<div class="note">유형은 좋고 나쁨의 구분이 아님. 프로젝트 안에서 서로 다른 방식으로 움직이고 살아남는 습관을 보는 테스트임.</div>'+
+    '<button class="btn secondary" type="button" id="againBtn">다시 하기</button>'+
+    '</section>';
+  document.getElementById("againBtn").addEventListener("click", function(){ window.location.reload(); });
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+  return false;
+}
+</script>
+</body>
+</html>
